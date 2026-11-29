@@ -27,8 +27,8 @@ different values (`#01796F` / `#543C93`); this feed follows the operator’s map
 | Line 2 | Purple | `604E9B` | `FFFFFF` (white) | Phoenix Park – Clifton South |
 
 `route_short_name` is `1` or `2`. `route_long_name` is of the form
-`Line 1 (Green): Toton Lane – Hucknall`. The published v1.0.0 zip still has
-earlier approximate colours; a later release will pick up these values.
+`Line 1 (Green): Toton Lane – Hucknall`. These colours are included from
+v1.1.0. The earlier v1.0.0 zip used approximate values.
 
 ## Download the feed
 
