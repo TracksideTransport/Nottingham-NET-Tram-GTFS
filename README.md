@@ -172,3 +172,16 @@ python -m pytest -q
 ```
 
 Tests use a synthetic TransXChange fixture. They do not need a TNDS login.
+
+GitHub Actions also runs MobilityData `gtfs-validator` 8.0.1 (Java 17, pinned
+CLI jar) on the published Schedule zip. There is no committed `build/` output, so
+the Tests workflow uses the latest `nottingham-net-tram-gtfs.zip` release asset;
+the container-image workflow uses that same latest asset on a pull request, and
+the asset attached to a published release before the image is built or pushed.
+Neither path needs the Traveline FTP. The job fails on any ERROR-severity
+notice and allows warnings. The HTML and JSON reports are uploaded as
+artifacts, and the job summary lists the error and warning counts.
+
+The official GTFS-Realtime validator is not run in CI: MobilityData does not
+publish a prebuilt CLI jar, and wiring a from-source Maven build is more than
+this check needs.

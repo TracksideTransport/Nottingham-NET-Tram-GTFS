@@ -1,7 +1,9 @@
 # Build the feed-and-alerts image. Push to GHCR only when a GitHub release is
 # published. Pull requests and manual runs build the image without pushing.
 # The static zip is the release asset nottingham-net-tram-gtfs.zip, so this
-# workflow does not need TNDS FTP credentials.
+# workflow does not need TNDS FTP credentials. MobilityData gtfs-validator
+# 8.0.1 runs on that zip and must pass (no ERROR notices) before the image
+# is built or pushed.
 name: Container image
 
 on:
@@ -43,6 +45,12 @@ jobs:
           if size < 1000:
               raise SystemExit("gtfs zip is too small")
           PY
+
+      - name: Validate the feed
+        uses: ./.github/actions/validate-gtfs
+        with:
+          feed-zip: docker/gtfs.zip
+          artifact-name: gtfs-validator-report-image
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3

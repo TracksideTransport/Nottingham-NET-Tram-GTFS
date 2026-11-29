@@ -50,3 +50,9 @@ The static build writes `build/net-gtfs.zip`. Do not commit `build/` or the TNDS
 `net_gtfs.validate` allows equal consecutive stop times (zero-minute TNDS run times) and
 fails on decreasing times. Timeframe `service_id` values must exist in `calendar.txt`
 (the community day-type services are added after the TNDS calendar is written).
+
+CI runs MobilityData `gtfs-validator` 8.0.1 (pinned jar, SHA-256 in
+`tools/gtfs-validator-8.0.1-cli.jar.sha256`, Java 17) on the published
+`nottingham-net-tram-gtfs.zip` release asset, not a TNDS rebuild. Fail the job
+on any ERROR-severity notice; warnings are allowed. Do not add a GTFS-Realtime
+validator unless a simple pinned CLI exists.

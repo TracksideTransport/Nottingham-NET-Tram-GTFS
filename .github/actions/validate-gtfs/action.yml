@@ -1,0 +1,81 @@
+name: Validate GTFS
+description: Run MobilityData gtfs-validator 8.0.1 on a zip and fail on ERROR notices.
+
+inputs:
+  feed-zip:
+    description: Path to the GTFS zip to validate
+    required: true
+  report-dir:
+    description: Directory for report.html, report.json and system_errors.json
+    required: false
+    default: gtfs-validation
+  artifact-name:
+    description: Name of the uploaded report artifact
+    required: false
+    default: gtfs-validator-report
+  country-code:
+    description: ISO 3166-1 alpha-2 country code passed to the validator
+    required: false
+    default: GB
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Java
+      uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: "17"
+
+    - name: Download the pinned gtfs-validator jar
+      shell: bash
+      env:
+        VALIDATOR_VERSION: "8.0.1"
+        VALIDATOR_URL: https://github.com/MobilityData/gtfs-validator/releases/download/v8.0.1/gtfs-validator-8.0.1-cli.jar
+      run: |
+        set -euo pipefail
+        mkdir -p .validator
+        dest=".validator/gtfs-validator-${VALIDATOR_VERSION}-cli.jar"
+        curl -sSL --fail --retry 3 --retry-delay 2 -o "$dest" "$VALIDATOR_URL"
+        # The checksum file lists the basename; check it in a temp directory.
+        tmp=$(mktemp -d)
+        cp "$dest" "$tmp/gtfs-validator-${VALIDATOR_VERSION}-cli.jar"
+        (cd "$tmp" && sha256sum -c "$GITHUB_WORKSPACE/tools/gtfs-validator-${VALIDATOR_VERSION}-cli.jar.sha256")
+        echo "VALIDATOR_JAR=$GITHUB_WORKSPACE/$dest" >> "$GITHUB_ENV"
+
+    - name: Run gtfs-validator
+      shell: bash
+      run: |
+        set -euo pipefail
+        zip="${{ inputs.feed-zip }}"
+        if [ ! -f "$zip" ]; then
+          echo "GTFS zip not found: $zip" >&2
+          exit 1
+        fi
+        mkdir -p "${{ inputs.report-dir }}"
+        java -jar "$VALIDATOR_JAR" \
+          --input "$zip" \
+          --output "${{ inputs.report-dir }}" \
+          --country_code "${{ inputs.country-code }}" \
+          --pretty
+
+    - name: Summarise the report and fail on errors
+      shell: bash
+      run: |
+        set -euo pipefail
+        python3 "$GITHUB_WORKSPACE/tools/summarise_gtfs_report.py" \
+          --report "${{ inputs.report-dir }}/report.json" \
+          --system-errors "${{ inputs.report-dir }}/system_errors.json" \
+          --feed "${{ inputs.feed-zip }}"
+
+    - name: Upload the validator report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: |
+          ${{ inputs.report-dir }}/report.html
+          ${{ inputs.report-dir }}/report.json
+          ${{ inputs.report-dir }}/system_errors.json
+        if-no-files-found: error
+        retention-days: 30
