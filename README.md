@@ -90,8 +90,8 @@ python -m net_gtfs build --allow-partial
 - **Two QMC exits are not yet in the feed.** The hospital end of the Sir Peter
   Mansfield Bridge, and the Treatment Centre walkway, are recorded as community
   facts in `data/config/entrances.csv` but have no licence-clean coordinate yet.
-- **Some entrance names and coordinates still need a check.** Entrance
-  `stop_name` values are meant to match the station signs exactly. See the
+- **Entrance sign wording is not in the feed yet.** Names in `stops.txt` are
+  neutral location labels until a local survey confirms the signs. See the
   station-access section below.
 - **Fares are community-maintained** and may lag official changes. See
   `data/community/CONTRIBUTING.md`.
@@ -107,14 +107,16 @@ feed gives each a parent station, platforms (NaPTAN `9400ZZNO…` identifiers,
 unchanged), entrances (`location_type=2`), generic nodes for the customer lifts,
 `levels.txt` and `pathways.txt`. Street-level stops have no pathways.
 
-**Entrance names must be the wording on the station signs.** That rule is also
-recorded in `AGENTS.md`. Names marked unconfirmed in `data/config/entrances.csv`
-are best guesses and should be checked on site.
+Entrance `stop_name` values are **neutral location labels** for now (for
+example `Queen's Medical Centre entrance (Science Road)`). The rule that a
+confirmed name must match the station sign exactly is recorded in `AGENTS.md`,
+but unconfirmed sign wording is kept out of the feed (`sign_status=unconfirmed`,
+blank `sign_text`). Lift node names follow NET's customer-lift labels.
 
 | Station | In the feed | Held back |
 |---|---|---|
-| Queen's Medical Centre | Entrances *Science Road, University of Nottingham* and *South Road*; lifts *QMC - Tram platform lift* and *QMC - A52/Science Road lift*; stairs beside both lifts | Hospital footbridge and Treatment Centre walkway (no licence-clean coordinate) |
-| Nottingham Station | Entrances *Station Street*, *Nottingham Station* (Carrington Street), *Car Park* and *Queen's Road*; lift *Nottingham Station - Station Street lift*; stairs at Station Street and down to Queen's Road; lift and escalators through the railway station to Carrington Street | — |
+| Queen's Medical Centre | Entrances on Science Road and South Road; lifts *QMC - Tram platform lift* and *QMC - A52/Science Road lift*; stairs beside both lifts | Hospital footbridge (Sir Peter Mansfield Bridge) and Treatment Centre walkway (no licence-clean coordinate) |
+| Nottingham Station | Entrances on Station Street, Carrington Street, the car-park side of the footbridge, and Queen's Road; lift *Nottingham Station - Station Street lift*; stairs at Station Street and down to Queen's Road; lift and escalators through the railway station to Carrington Street | — |
 
 Coordinates come from NaPTAN (OGL) or from Nottingham City Council definitive
 footpath 28 (OGL). The Science Road entrance uses the nearest NaPTAN point on

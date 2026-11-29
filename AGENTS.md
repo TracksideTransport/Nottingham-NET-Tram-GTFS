@@ -31,12 +31,15 @@ The static build writes `build/net-gtfs.zip`. Do not commit `build/` or the TNDS
   (NaPTAN, NCC Public Rights of Way) or a documented community survey. Never
   trace or copy OpenStreetMap geometry or NET copyrighted maps. Rows without a
   licence-clean coordinate stay in the CSV and are omitted from the feed.
-- **Naming rule for entrances:** `location_type=2` `stop_name` values must be
-  named exactly as they read on the station signs (for example
-  `Science Road, University of Nottingham` at QMC). If the sign wording is not
-  confirmed, keep the best guess in the CSV, set `sign_status=unconfirmed`, and
-  say so in the pull request. Lift node names may use the community-maintained
-  customer-lift labels. Do not scrape thetram.net for sign text.
+- **Naming rule for entrances:** once the wording on a station sign is
+  confirmed, `location_type=2` `stop_name` (and `signposted_as`, if used)
+  must match that wording exactly. Until then, use a neutral descriptive
+  name in the feed (for example `Queen's Medical Centre entrance (Science
+  Road)`), leave `sign_text` blank in `data/config/entrances.csv`, and keep
+  `sign_status=unconfirmed`. Do not put unconfirmed sign wording in the
+  feed. Lift node names keep the community-maintained NET customer-lift
+  labels (they must match the live lift-status names). Do not scrape
+  thetram.net for sign text.
 - Fares: `data/community/fares.csv`. Facts only. Do not scrape thetram.net for fares,
   and do not store staff emails.
 - Service alerts: a keyless GET of Firestore project `net-go-live`, collection

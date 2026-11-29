@@ -8,8 +8,10 @@ levels, and walk / stair / lift (and, at Nottingham Station, escalator) pathways
 Coordinates and pathway endpoints come only from the config CSVs in
 ``data/config``, which cite Open Government Licence sources (NaPTAN and
 Nottingham City Council Public Rights of Way) or community-maintained facts.
-OpenStreetMap geometry is not used. Entrance ``stop_name`` values must match
-the wording on the station signs; unconfirmed names are flagged in the CSV.
+OpenStreetMap geometry is not used. Entrance ``stop_name`` values are neutral
+descriptive names until a local survey confirms the wording on the station
+signs (see ``sign_status`` / ``sign_text`` in the config CSV). Sign wording
+is not written to the feed until it is confirmed.
 """
 
 from __future__ import annotations

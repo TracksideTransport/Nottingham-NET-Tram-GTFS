@@ -39,17 +39,17 @@ def test_platform_stop_ids_at_qmc_and_nottingham_station_are_unchanged():
     assert {"9400ZZNOQMC1", "9400ZZNOQMC2", "9400ZZNONOT1", "9400ZZNONOT2"} <= ids
 
 
-def test_qmc_and_nottingham_station_have_signed_entrances_and_lifts():
+def test_qmc_and_nottingham_station_have_entrances_and_lifts():
     stops = build_stops(ROOT)
     entrances = {s.stop_id: s for s in stops if s.location_type == 2}
     nodes = {s.stop_id: s for s in stops if s.location_type == 3}
 
-    assert entrances["qmc-entrance-science"].stop_name == "Science Road, University of Nottingham"
-    assert entrances["qmc-entrance-south-road"].stop_name == "South Road"
-    assert entrances["not-entrance-station-street"].stop_name == "Station Street"
-    assert entrances["not-entrance-nottingham-station"].stop_name == "Nottingham Station"
-    assert entrances["not-entrance-car-park"].stop_name == "Car Park"
-    assert entrances["not-entrance-queens-road"].stop_name == "Queen's Road"
+    assert entrances["qmc-entrance-science"].stop_name == "Queen's Medical Centre entrance (Science Road)"
+    assert entrances["qmc-entrance-south-road"].stop_name == "Queen's Medical Centre entrance (South Road)"
+    assert entrances["not-entrance-station-street"].stop_name == "Nottingham Station entrance (Station Street)"
+    assert entrances["not-entrance-nottingham-station"].stop_name == "Nottingham Station entrance (Carrington Street)"
+    assert entrances["not-entrance-car-park"].stop_name == "Nottingham Station entrance (Car Park)"
+    assert entrances["not-entrance-queens-road"].stop_name == "Nottingham Station entrance (Queen's Road)"
     # Held back until a licence-clean coordinate exists.
     assert "qmc-entrance-hospital" not in entrances
     assert "qmc-entrance-treatment" not in entrances
@@ -68,8 +68,9 @@ def test_qmc_and_nottingham_station_have_signed_entrances_and_lifts():
 def test_held_back_entrances_are_still_recorded_in_config():
     access = load_station_access(ROOT)
     by_id = {row["entrance_id"]: row for row in access["entrances"]}
-    assert by_id["qmc-entrance-hospital"]["stop_name"] == "Queen's Medical Centre"
-    assert by_id["qmc-entrance-treatment"]["stop_name"] == "Treatment Centre"
+    assert by_id["qmc-entrance-hospital"]["stop_name"] == "Queen's Medical Centre entrance (Sir Peter Mansfield Bridge)"
+    assert by_id["qmc-entrance-treatment"]["stop_name"] == "Queen's Medical Centre entrance (Treatment Centre)"
+    assert all(row["sign_status"] == "unconfirmed" and row.get("sign_text", "") == "" for row in access["entrances"])
     assert not by_id["qmc-entrance-hospital"]["stop_lat"]
     assert {row["entrance_id"] for row in in_feed_entrances(access["entrances"])} == {
         "qmc-entrance-science",
@@ -125,6 +126,8 @@ def test_pathways_connect_every_entrance_to_every_platform():
     lifts = [row for row in pathways if row["pathway_id"].endswith("-lift") and row["pathway_id"] != "not-bridge-concourse-lift"]
     assert lifts and all(row["length"] == "" for row in lifts)
     assert all(row["stair_count"] == "" for row in pathways if int(row["pathway_mode"]) == 2)
+    # Exit sign wording is held back until a local survey confirms it.
+    assert all((row.get("signposted_as") or "") == "" for row in pathways)
 
 
 def test_config_rows_have_provenance_and_licence_columns():

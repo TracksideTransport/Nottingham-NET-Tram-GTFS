@@ -42,10 +42,14 @@ pull request. Bank-holiday exceptions are not modelled yet.
 The elevated stops (Queen's Medical Centre and Nottingham Station) are described
 in `data/config/entrances.csv`, `nodes.csv`, `pathways.csv` and `levels.csv`.
 
-- **Sign names.** An entrance `stop_name` must match the wording on the station
-  sign exactly. If you photograph or transcribe a sign, put that wording in
-  `stop_name`, set `sign_status=confirmed`, and say in the pull request where
-  and when you read it. Do not copy artwork or long passages from thetram.net.
+- **Sign names.** Until a sign is confirmed, the entrance `stop_name` in the
+  feed is a neutral location label (for example `Nottingham Station entrance
+  (Station Street)`), `sign_text` is blank, and `sign_status` is
+  `unconfirmed`. Do not put guessed sign wording in the feed. If you
+  photograph or transcribe a sign, put that wording in `sign_text`, set
+  `sign_status=confirmed`, update `stop_name` (and `signposted_as` if used)
+  to match the sign exactly, and say in the pull request where and when you
+  read it. Do not copy artwork or long passages from thetram.net.
 - **Coordinates.** Supply a surveyed WGS84 point, or a point from an Open
   Government Licence source (NaPTAN, Nottingham City Council Public Rights of
   Way). Record `coord_source`, `coord_ref`, `provenance` and `licence`. Never
