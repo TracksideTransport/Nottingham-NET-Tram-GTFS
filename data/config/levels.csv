@@ -1,0 +1,6 @@
+level_id,level_index,level_name,station_key,provenance,licence
+qmc-street,0,Street,queen-s-medical-centre,community-maintained station model,community
+qmc-viaduct,1,Viaduct,queen-s-medical-centre,community-maintained station model,community
+not-street,0,Street,nottingham-station,community-maintained station model,community
+not-concourse,1,Concourse,nottingham-station,community-maintained station model,community
+not-bridge,2,Bridge,nottingham-station,community-maintained station model,community

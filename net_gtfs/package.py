@@ -44,9 +44,22 @@ def write_metadata(root: Path) -> None:
          "is_producer": 1, "is_operator": 0, "is_authority": 0,
          "attribution_url": "https://geoportal-nottmcitycouncil.opendata.arcgis.com/datasets/4703bd617fc8497eb03e22067bd63aec_61"},
         {"attribution_id": "naptan", "organization_name":
-            "NaPTAN / Department for Transport (stop identifiers and coordinates, OGL v3.0)",
+            "NaPTAN / Department for Transport (stop identifiers and coordinates, including "
+            "selected entrance and access-area points, OGL v3.0)",
          "is_producer": 1, "is_operator": 0, "is_authority": 0,
          "attribution_url": "https://www.gov.uk/government/publications/national-public-transport-access-node-schema"},
+        {"attribution_id": "ncc-prow", "organization_name":
+            "Some Nottingham Station entrance coordinates: Nottingham City Council Public Rights of Way "
+            "(definitive footpath 28). Contains OS data © Crown copyright and database right 2026. "
+            "Open Government Licence v3.0.",
+         "is_producer": 1, "is_operator": 0, "is_authority": 0,
+         "attribution_url": "https://www.data.gov.uk/dataset/b89a35e0-9c72-4db4-b9dc-2df12fed6687/public-rights-of-way"},
+        {"attribution_id": "station-access", "organization_name":
+            "Station entrances, lifts, stairs and pathway connections at Queen's Medical Centre and "
+            "Nottingham Station are community-maintained facts (see data/config/entrances.csv). "
+            "Not an official NET product.",
+         "is_producer": 1, "is_operator": 0, "is_authority": 0,
+         "attribution_url": ""},
         {"attribution_id": "fares", "organization_name":
             "Fares are community-maintained local knowledge (see data/community/fares.csv). Not an official NET product.",
          "is_producer": 1, "is_operator": 0, "is_authority": 0,

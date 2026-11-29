@@ -1,4 +1,4 @@
-# Updating community fares
+# Updating community fares and station-access facts
 
 `fares.csv` and `timeframes.csv` are community-maintained. They are local-area knowledge,
 not an official NET extract, and must not copy page text, logos or the layout of
@@ -35,3 +35,25 @@ pull request. Bank-holiday exceptions are not modelled yet.
 2. Run `python -m pytest tests/test_fares.py -q`.
 3. Open a pull request that states where you checked the price (for example “ticket
    machine at Nottingham Station, 28 Nov 2026”) without copying any page wording.
+
+
+## Station entrances, lifts and stairs
+
+The elevated stops (Queen's Medical Centre and Nottingham Station) are described
+in `data/config/entrances.csv`, `nodes.csv`, `pathways.csv` and `levels.csv`.
+
+- **Sign names.** Until a sign is confirmed, the entrance `stop_name` in the
+  feed is a neutral location label (for example `Nottingham Station entrance
+  (Station Street)`), `sign_text` is blank, and `sign_status` is
+  `unconfirmed`. Do not put guessed sign wording in the feed. If you
+  photograph or transcribe a sign, put that wording in `sign_text`, set
+  `sign_status=confirmed`, update `stop_name` (and `signposted_as` if used)
+  to match the sign exactly, and say in the pull request where and when you
+  read it. Do not copy artwork or long passages from thetram.net.
+- **Coordinates.** Supply a surveyed WGS84 point, or a point from an Open
+  Government Licence source (NaPTAN, Nottingham City Council Public Rights of
+  Way). Record `coord_source`, `coord_ref`, `provenance` and `licence`. Never
+  trace OpenStreetMap.
+- **New exits.** Add a row even if the coordinate is not yet known; leave
+  `stop_lat` / `stop_lon` blank so the builder will keep it out of the feed.
+- Run `python -m pytest tests/test_stops.py -q` before opening the pull request.

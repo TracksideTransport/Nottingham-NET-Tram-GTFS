@@ -4,8 +4,10 @@ A community-maintained GTFS Schedule and Fares v2 feed for Nottingham Express Tr
 **This project is unofficial and is not endorsed by NET or Tramlink Nottingham.**
 
 The timetable comes from the Traveline National Dataset (TNDS), the route geometry from a
-Nottingham City Council open-data layer, and stop identifiers from NaPTAN. Fares are
-community-maintained local knowledge. All three official sources are published under the
+Nottingham City Council open-data layer, and stop identifiers from NaPTAN. Some entrance
+coordinates at Nottingham Station come from the council's Public Rights of Way layer.
+Fares, and the station-access facts at Queen's Medical Centre and Nottingham Station,
+are community-maintained local knowledge. The official sources are published under the
 Open Government Licence v3.0. See `LICENSING.md` and `ATTRIBUTION.md` for the wording you
 must keep.
 
@@ -85,13 +87,49 @@ python -m net_gtfs build --allow-partial
   this in `calendar_dates.txt`.
 - **A few trips have zero-minute run times** between a pair of stops (equal consecutive
   times). That is valid GTFS and is accepted by the repo validator.
-- **Station entrances, levels and pathways are not included.** They previously came from
-  OpenStreetMap (ODbL) and are not redistributed here.
+- **Two QMC exits are not yet in the feed.** The hospital end of the Sir Peter
+  Mansfield Bridge, and the Treatment Centre walkway, are recorded as community
+  facts in `data/config/entrances.csv` but have no licence-clean coordinate yet.
+- **Entrance sign wording is not in the feed yet.** Names in `stops.txt` are
+  neutral location labels until a local survey confirms the signs. See the
+  station-access section below.
 - **Fares are community-maintained** and may lag official changes. See
   `data/community/CONTRIBUTING.md`.
 - **Fare timeframes** describe weekday off-peak (from 09:30) and all-day weekends. They
   do not yet special-case bank holidays.
 
+
+
+## Station entrances, lifts and stairs
+
+Queen's Medical Centre and Nottingham Station are the two elevated stops. The
+feed gives each a parent station, platforms (NaPTAN `9400ZZNO…` identifiers,
+unchanged), entrances (`location_type=2`), generic nodes for the customer lifts,
+`levels.txt` and `pathways.txt`. Street-level stops have no pathways.
+
+Entrance `stop_name` values are **neutral location labels** for now (for
+example `Queen's Medical Centre entrance (Science Road)`). The rule that a
+confirmed name must match the station sign exactly is recorded in `AGENTS.md`,
+but unconfirmed sign wording is kept out of the feed (`sign_status=unconfirmed`,
+blank `sign_text`). Lift node names follow NET's customer-lift labels.
+
+| Station | In the feed | Held back |
+|---|---|---|
+| Queen's Medical Centre | Entrances on Science Road and South Road; lifts *QMC - Tram platform lift* and *QMC - A52/Science Road lift*; stairs beside both lifts | Hospital footbridge (Sir Peter Mansfield Bridge) and Treatment Centre walkway (no licence-clean coordinate) |
+| Nottingham Station | Entrances on Station Street, Carrington Street, the car-park side of the footbridge, and Queen's Road; lift *Nottingham Station - Station Street lift*; stairs at Station Street and down to Queen's Road; lift and escalators through the railway station to Carrington Street | — |
+
+Coordinates come from NaPTAN (OGL) or from Nottingham City Council definitive
+footpath 28 (OGL). The Science Road entrance uses the nearest NaPTAN point on
+that road (an inactive bus stop), not a surveyed lift-door position. Pathway
+traversal times for lifts, stairs and escalators are allowances, not measured
+times, and stair counts are not known from an OGL source. The config CSVs in
+`data/config/` have `provenance` and `licence` columns. See
+`data/sources/README.md` for how to regenerate the extracts, and
+`data/community/CONTRIBUTING.md` for how to correct a sign or a coordinate.
+
+Lift node identifiers (`qmc-lift-tram-platform`, `qmc-lift-science`,
+`not-lift-station-street`) and the matching elevator `pathway_id` values are
+stable, so a later elevator-alert feed can point at them.
 
 ## Live service alerts and the container image
 
@@ -190,7 +228,7 @@ That writes `build/status/alerts.pb` and `build/status/service-alerts.json`.
 
 - Code: MIT (see `LICENSE`).
 - Data: Open Government Licence v3.0, with the attributions in `ATTRIBUTION.md`.
-  Fares are community facts, not an official NET product.
+  Fares and station-access facts are community facts, not an official NET product.
 - Alert text served by `/alerts.pb` is © Tramlink Nottingham Ltd. See
   `LICENSING.md`.
 
