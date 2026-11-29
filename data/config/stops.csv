@@ -1,0 +1,51 @@
+stop_key,stop_name,zone_id,park_and_ride,wheelchair_boarding,stop_desc
+basford,Basford,Bulwell,0,1,Old Basford
+beaconsfield-street,Beaconsfield Street,Hyson Green,0,1,Hyson Green
+beeston-centre,Beeston Centre,Beeston,0,1,"Beeston town centre, beside the bus interchange"
+bramcote-lane,Bramcote Lane,Bramcote,0,1,Chilwell/Beeston
+bulwell,Bulwell,Bulwell,0,1,Bulwell centre; near bus station
+bulwell-forest,Bulwell Forest,Bulwell,0,1,"Squires Avenue, Bulwell"
+butler-s-hill,Butler's Hill,Hucknall,0,1,Near Bestwood Country Park
+cator-lane,Cator Lane,Bramcote,0,1,Chilwell/Beeston
+chilwell-road,Chilwell Road,Beeston,0,1,Chilwell/Beeston
+cinderhill,Cinderhill,Bulwell,0,1,Bulwell
+clifton-centre,Clifton Centre,Clifton,0,1,Clifton; Cornerstone Medical Centre
+clifton-south,Clifton South,Clifton,1,1,"Off A453, near M1 J24 · Park & Ride"
+compton-acres,Compton Acres,Wilford,0,1,West Bridgford
+david-lane,David Lane,Bulwell,0,1,Basford
+eskdale-drive,Eskdale Drive,Bramcote,0,1,Beeston
+gregory-street,Gregory Street,QMC,0,1,Lenton
+high-road-central-college,High Road - Central College,Beeston,0,1,Chilwell; serves Central College
+high-school,High School,Hyson Green,0,1,Near The Arboretum
+highbury-vale,Highbury Vale,Bulwell,0,1,Bulwell
+holy-trinity,Holy Trinity,Clifton,0,1,Clifton
+hucknall,Hucknall,Hucknall,1,1,"Near M1 J27, Hucknall centre · Park & Ride"
+hyson-green-market,Hyson Green Market,Hyson Green,0,1,Hyson Green
+inham-road,Inham Road,Bramcote,0,1,Bramcote
+lace-market,Lace Market,City Centre,0,1,Lace Market district
+meadows-embankment,Meadows Embankment,Wilford,0,1,Near Wilford Toll Bridge
+meadows-way-west,Meadows Way West,City Centre,0,1,The Meadows
+middle-street,Middle Street,Beeston,0,1,Beeston
+moor-bridge,Moor Bridge,Hucknall,1,1,A611 Hucknall Lane · Park & Ride
+ng2,NG2,City Centre,0,1,NG2 Business Park
+noel-street,Noel Street,Hyson Green,0,1,Hyson Green
+nottingham-station,Nottingham Station,City Centre,0,1,Adjacent to Nottingham rail station
+nottingham-trent-university,Nottingham Trent University,City Centre,0,1,NTU City Campus
+old-market-square,Old Market Square,City Centre,0,1,Old Market Square; near Castle
+phoenix-park,Phoenix Park,Bulwell,1,1,Near M1 J26; EV charging · Park & Ride
+queen-s-medical-centre,Queen's Medical Centre,QMC,0,1,Queen's Medical Centre hospital
+queens-walk,Queens Walk,City Centre,0,1,The Meadows
+radford-road,Radford Road,Hyson Green,0,1,Radford
+rivergreen,Rivergreen,Clifton,0,1,Clifton
+royal-centre,Royal Centre,City Centre,0,1,Theatre Royal / Concert Hall
+ruddington-lane,Ruddington Lane,Wilford,0,1,Wilford
+shipstone-street,Shipstone Street,Hyson Green,0,1,New Basford
+southchurch-drive-north,Southchurch Drive North,Clifton,0,1,Clifton
+summerwood-lane,Summerwood Lane,Clifton,0,1,Clifton; Farnborough Road
+the-forest,The Forest,Hyson Green,1,1,"Off inner ring road, A60 · Park & Ride"
+toton-lane,Toton Lane,Bramcote,1,1,"Off A52, near M1 J25 · Park & Ride"
+university-boulevard,University Boulevard,QMC,0,1,Near UoN campus & Highfields Park
+university-of-nottingham,University of Nottingham,QMC,0,1,UoN campus
+wilford-lane,Wilford Lane,Wilford,0,1,West Bridgford; near Roko
+wilford-village,Wilford Village,Wilford,0,1,
+wilkinson-street,Wilkinson Street,Hyson Green,1,1,Wilkinson Street Park & Ride

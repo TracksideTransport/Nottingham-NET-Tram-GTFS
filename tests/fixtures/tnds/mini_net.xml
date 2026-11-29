@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TransXChange xmlns="http://www.transxchange.org.uk/" FileName="mini_net.xml" ModificationDateTime="2026-11-01T00:00:00" RevisionNumber="1">
+  <StopPoints>
+    <AnnotatedStopPointRef><StopPointRef>9400ZZNOHKL1</StopPointRef><CommonName>Hucknall</CommonName></AnnotatedStopPointRef>
+    <AnnotatedStopPointRef><StopPointRef>9400ZZNOBFD1</StopPointRef><CommonName>Basford</CommonName></AnnotatedStopPointRef>
+  </StopPoints>
+  <Operators><Operator id="OId_NEXT"><NationalOperatorCode>NEXT</NationalOperatorCode><OperatorShortName>Synthetic</OperatorShortName></Operator></Operators>
+  <JourneyPatternSections>
+    <JourneyPatternSection id="JPS1">
+      <JourneyPatternTimingLink id="L1"><From><StopPointRef>9400ZZNOHKL1</StopPointRef></From><To><StopPointRef>9400ZZNOBFD1</StopPointRef></To><RunTime>PT7M30S</RunTime></JourneyPatternTimingLink>
+    </JourneyPatternSection>
+  </JourneyPatternSections>
+  <Services><Service>
+    <ServiceCode>NETTRAM</ServiceCode>
+    <Lines><Line id="L"><LineName>TRAM</LineName></Line></Lines>
+    <OperatingPeriod><StartDate>2026-08-18</StartDate><EndDate>2027-08-18</EndDate></OperatingPeriod>
+    <Mode>bus</Mode>
+    <StandardService><Origin>Hucknall</Origin><Destination>Basford</Destination>
+      <JourneyPattern id="JP1"><Direction>outbound</Direction><DestinationDisplay>Basford</DestinationDisplay><JourneyPatternSectionRefs>JPS1</JourneyPatternSectionRefs></JourneyPattern>
+    </StandardService>
+  </Service></Services>
+  <VehicleJourneys>
+    <VehicleJourney><VehicleJourneyCode>VJ1</VehicleJourneyCode><JourneyPatternRef>JP1</JourneyPatternRef><DepartureTime>06:04:00</DepartureTime>
+      <OperatingProfile><RegularDayType><DaysOfWeek><MondayToFriday/></DaysOfWeek></RegularDayType>
+        <BankHolidayOperation><DaysOfNonOperation><ChristmasDay/><BoxingDay/></DaysOfNonOperation></BankHolidayOperation></OperatingProfile></VehicleJourney>
+    <VehicleJourney><VehicleJourneyCode>VJ2</VehicleJourneyCode><JourneyPatternRef>JP1</JourneyPatternRef><DepartureTime>07:00:00</DepartureTime>
+      <OperatingProfile><RegularDayType><DaysOfWeek><Sunday/></DaysOfWeek></RegularDayType>
+        <BankHolidayOperation><DaysOfOperation><ChristmasDay/></DaysOfOperation></BankHolidayOperation></OperatingProfile></VehicleJourney>
+  </VehicleJourneys>
+</TransXChange>

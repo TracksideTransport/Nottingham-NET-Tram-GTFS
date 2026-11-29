@@ -1,0 +1,153 @@
+stop_key,atco,stop_type,common_name,indicator,lat,lon
+basford,9400ZZNOBFD,MET,Basford Tram Stop,,52.98166791,-1.17857242
+basford,9400ZZNOBFD1,PLT,Basford Tram Stop,NET21,52.98162184,-1.17840945
+basford,9400ZZNOBFD2,PLT,Basford Tram Stop,NET22,52.98164798,-1.17828980
+beaconsfield-street,9400ZZNOBCF,MET,Beaconsfield Street Tram Stop,,52.97023327,-1.17079292
+beaconsfield-street,9400ZZNOBCF1,PLT,Beaconsfield Street Tram Stop,NET15,52.97005969,-1.17039420
+beaconsfield-street,9400ZZNOBCF2,PLT,Beaconsfield Street Tram Stop,Platform 2,52.97022428,-1.17079310
+beeston-centre,9400ZZNOBEE,MET,Beeston Centre Tram Stop,,52.92534183,-1.21478860
+beeston-centre,9400ZZNOBEE1,PLT,Beeston Centre Tram Stop,NET SE-bound,52.92507970,-1.21457022
+beeston-centre,9400ZZNOBEE2,PLT,Beeston Centre Tram Stop,NET NW- bound,52.92560378,-1.21497724
+bramcote-lane,9400ZZNOBCL,MET,Bramcote Lane Tram Stop,,52.92156203,-1.23621576
+bramcote-lane,9400ZZNOBCL1,PLT,Bramcote Lane Tram Stop,NET E-bound,52.92158919,-1.23624503
+bramcote-lane,9400ZZNOBCL2,PLT,Bramcote Lane Tram Stop,NET W-bound,52.92153497,-1.23620136
+bulwell,9400ZZNOBWL,MET,Bulwell Tram Stop,,52.99967046,-1.19518786
+bulwell,9400ZZNOBWL1,PLT,Bulwell Tram Stop,NET32,52.99934051,-1.19558141
+bulwell,9400ZZNOBWL2,PLT,Bulwell Tram Stop,NET33,52.99934011,-1.19552181
+bulwell-forest,9400ZZNOBWF,MET,Bulwell Forest Tram Stop,,53.00545605,-1.19068400
+bulwell-forest,9400ZZNOBWF1,PLT,Bulwell Forest Tram Stop,NET34,53.00617105,-1.19007451
+bulwell-forest,9400ZZNOBWF2,PLT,Bulwell Forest Tram Stop,NET35,53.00617065,-1.19001491
+butler-s-hill,9400ZZNOBTH,MET,Butler's Hill Tram Stop,,53.02878632,-1.18845818
+butler-s-hill,9400ZZNOBTH1,PLT,Butler's Hill Tram Stop,NET38,53.02884985,-1.18854645
+butler-s-hill,9400ZZNOBTH2,PLT,Butler's Hill Tram Stop,NET39,53.02881267,-1.18836822
+cator-lane,9400ZZNOCAT,MET,Cator Lane Tram Stop,,52.92261007,-1.23145247
+cator-lane,9400ZZNOCAT1,PLT,Cator Lane Tram Stop,NET E-bound,52.92263703,-1.23145199
+cator-lane,9400ZZNOCAT2,PLT,Cator Lane Tram Stop,NET W-bound,52.92257402,-1.23143823
+chilwell-road,9400ZZNOCHL,MET,Chilwell Road Tram Stop,,52.92269863,-1.22020600
+chilwell-road,9400ZZNOCHL1,PLT,Chilwell Road Tram Stop,NET NE-bound,52.92272588,-1.22025013
+chilwell-road,9400ZZNOCHL2,PLT,Chilwell Road Tram Stop,NET SW-bound,52.92267127,-1.22014699
+cinderhill,9400ZZNOCDH,MET,Cinderhill Tram Stop,,52.98898339,-1.20071959
+cinderhill,9400ZZNOCDH1,PLT,Cinderhill Tram Stop,NET29,52.98897420,-1.20068997
+cinderhill,9400ZZNOCDH2,PLT,Cinderhill Tram Stop,NET30,52.98897380,-1.20063039
+clifton-centre,9400ZZNOCLC,MET,Clifton Centre Tram Stop,,52.90371773,-1.17695455
+clifton-centre,9400ZZNOCLC1,PLT,Clifton Centre Tram Stop,NET NE-bound,52.90373591,-1.17698394
+clifton-centre,9400ZZNOCLC2,PLT,Clifton Centre Tram Stop,NET SW-bound,52.90370843,-1.17691012
+clifton-south,9400ZZNOCLS,MET,Clifton South Tram Stop,,52.89665205,-1.19269697
+clifton-south,9400ZZNOCLS1,PLT,Clifton South Tram Stop,NET NE-bound,52.89667013,-1.19271150
+clifton-south,9400ZZNOCLS2,PLT,Clifton South Tram Stop,NET NE-bound,52.89664296,-1.19268228
+compton-acres,9400ZZNOCOM,MET,Compton Acres Tram Stop,,52.91907046,-1.15750711
+compton-acres,9400ZZNOCOM1,PLT,Compton Acres Tram Stop,NET S-bound,52.91907004,-1.15744763
+compton-acres,9400ZZNOCOM2,PLT,Compton Acres Tram Stop,NET N-bound,52.91907077,-1.15755173
+david-lane,9400ZZNODVL,MET,David Lane Tram Stop,,52.98487491,-1.18216102
+david-lane,9400ZZNODVL1,PLT,David Lane Tram Stop,NET23,52.98489268,-1.18213090
+david-lane,9400ZZNODVL2,PLT,David Lane Tram Stop,NET24,52.98492802,-1.18204085
+eskdale-drive,9400ZZNOESK,MET,Eskdale Drive Tram Stop,,52.92032962,-1.24310894
+eskdale-drive,9400ZZNOESK1,PLT,Eskdale Drive Tram Stop,NET E-bound,52.92035668,-1.24312334
+eskdale-drive,9400ZZNOESK2,PLT,Eskdale Drive Tram Stop,NET W-bound,52.92030256,-1.24309454
+gregory-street,9400ZZNOGRE,MET,Gregory Street Tram Stop,,52.94387457,-1.17704112
+gregory-street,9400ZZNOGRE1,PLT,Gregory Street Tram Stop,NET E-bound,52.94389254,-1.17704078
+gregory-street,9400ZZNOGRE2,PLT,Gregory Street Tram Stop,NET W-bound,52.94385659,-1.17704146
+high-road-central-college,9400ZZNOHIG,MET,High Road - Central College Tram Stop,,52.92128034,-1.22326571
+high-road-central-college,9400ZZNOHIG1,PLT,High Road - Central College Tram Stop,NET NE-bound,52.92130750,-1.22329497
+high-road-central-college,9400ZZNOHIG2,PLT,High Road - Central College Tram Stop,NET SW-bound,52.92126217,-1.22323629
+high-school,9400ZZNOHSC,MET,High School Tram Stop,,52.96261047,-1.16185708
+high-school,9400ZZNOHSC1,PLT,High School Tram Stop,NET10,52.96233883,-1.16157947
+high-school,9400ZZNOHSC2,PLT,High School Tram Stop,NET11,52.96240990,-1.16145899
+highbury-vale,9400ZZNOHBV,MET,Highbury Vale Tram Stop,,52.98969282,-1.18998048
+highbury-vale,9400ZZNOHBV1,PLT,Highbury Vale Tram Stop,NET25,52.98974553,-1.18980073
+highbury-vale,9400ZZNOHBV2,PLT,Highbury Vale Tram Stop,NET26,52.98982551,-1.18966516
+highbury-vale,9400ZZNOHBV3,PLT,Highbury Vale Tram Stop,NET27,52.98939914,-1.19041799
+highbury-vale,9400ZZNOHBV4,PLT,Highbury Vale Tram Stop,NET28,52.98946176,-1.19037213
+holy-trinity,9400ZZNOHOL,MET,Holy Trinity Tram Stop,,52.89701427,-1.18125872
+holy-trinity,9400ZZNOHOL1,PLT,Holy Trinity Tram Stop,NET NE-bound,52.89704144,-1.18128793
+holy-trinity,9400ZZNOHOL2,PLT,Holy Trinity Tram Stop,NET SW-bound,52.89699609,-1.18122933
+hucknall,9400ZZNOHKL,MET,Hucknall Tram Stop,,53.03828396,-1.19579655
+hucknall,9400ZZNOHKL1,PLT,Hucknall Tram Stop,NET40,53.03829305,-1.19581130
+hucknall,9400ZZNOHKL2,PLT,Hucknall Tram Stop,Platform 2,53.03827507,-1.19581163
+hyson-green-market,9400ZZNOHGM,MET,Hyson Green Market Tram Stop,,52.96613389,-1.17076712
+hyson-green-market,9400ZZNOHGM1,PLT,Hyson Green Market Tram Stop,NET17,52.96645934,-1.17102890
+hyson-green-market,9400ZZNOHGM2,PLT,Hyson Green Market Tram Stop,Platform 2,52.96571580,-1.17140046
+inham-road,9400ZZNOINH,MET,Inham Road Tram Stop,,52.91956440,-1.25145122
+inham-road,9400ZZNOINH1,PLT,Inham Road Tram Stop,NET E-bound,52.91959137,-1.25145076
+inham-road,9400ZZNOINH2,PLT,Inham Road Tram Stop,NET W-bound,52.91952845,-1.25145184
+lace-market,9400ZZNOLCM,MET,Lace Market Tram Stop,,52.95309919,-1.14538494
+lace-market,9400ZZNOLCM1,PLT,Lace Market Tram Stop,NET02,52.95295645,-1.14553660
+lace-market,9400ZZNOLCM2,PLT,Lace Market Tram Stop,NET03,52.95292874,-1.14543295
+meadows-embankment,9400ZZNOMDE,MET,Meadows Embankment Tram Stop,,52.93906298,-1.15368170
+meadows-embankment,9400ZZNOMDE1,PLT,Meadows Embankment Tram Stop,NET NE-bound,52.93907229,-1.15372616
+meadows-embankment,9400ZZNOMDE2,PLT,Meadows Embankment Tram Stop,NET SW-bound,52.93904479,-1.15365230
+meadows-way-west,9400ZZNOMDW,MET,Meadows Way West Tram Stop,,52.94338137,-1.15669278
+meadows-way-west,9400ZZNOMDW1,PLT,Meadows Way West Tram Stop,NET E-bound,52.94341743,-1.15670696
+meadows-way-west,9400ZZNOMDW2,PLT,Meadows Way West Tram Stop,NET W-bound,52.94334531,-1.15667860
+middle-street,9400ZZNOMID,MET,Middle Street Tram Stop,,52.92784789,-1.20906065
+middle-street,9400ZZNOMID1,PLT,Middle Street Tram Stop,NET NE-bound,52.92787495,-1.20907503
+middle-street,9400ZZNOMID2,PLT,Middle Street Tram Stop,NET SW-bound,52.92782981,-1.20904610
+moor-bridge,9400ZZNOMRB,MET,Moor Bridge Tram Stop,,53.01446526,-1.18699773
+moor-bridge,9400ZZNOMRB1,PLT,Moor Bridge Tram Stop,NET36,53.01446566,-1.18705735
+moor-bridge,9400ZZNOMRB2,PLT,Moor Bridge Tram Stop,NET37,53.01446515,-1.18698283
+ng2,9400ZZNONGT,MET,NG2 Tram Stop,,52.94184142,-1.16521967
+ng2,9400ZZNONGT1,PLT,NG2 Tram Stop,NET E-bound,52.94187737,-1.16521898
+ng2,9400ZZNONGT2,PLT,NG2 Tram Stop,NET W-bound,52.94181446,-1.16522019
+noel-street,9400ZZNONLE,MET,Noel Street Tram Stop,,52.96718842,-1.16858797
+noel-street,9400ZZNONLE1,PLT,Noel Street Tram Stop,NET14,52.96731509,-1.16870465
+noel-street,9400ZZNONLE2,PLT,Noel Street Tram Stop,Platform 2,52.96674904,-1.16874529
+nottingham-station,9400ZZNONOT,MET,Nottingham Station Tram Stop,,52.94685343,-1.14565683
+nottingham-station,9400ZZNONOT1,PLT,Nottingham Station Tram Stop,NET N-bound,52.94685375,-1.14570147
+nottingham-station,9400ZZNONOT2,PLT,Nottingham Station Tram Stop,NET S-bound,52.94685311,-1.14561219
+nottingham-trent-university,9400ZZNONTU,MET,NTU Tram Stop,,52.95825156,-1.15564437
+nottingham-trent-university,9400ZZNONTU1,PLT,NTU Tram Stop,NET08,52.95786052,-1.15501187
+nottingham-trent-university,9400ZZNONTU2,PLT,NTU Tram Stop,NET09,52.95791403,-1.15495129
+old-market-square,9400ZZNOOMS,MET,Old Market Square Tram Stop,,52.95303861,-1.15072974
+old-market-square,9400ZZNOOMS1,PLT,Old Market Square Tram Stop,NET04,52.95304334,-1.15013426
+old-market-square,9400ZZNOOMS2,PLT,Old Market Square Tram Stop,NET05,52.95310647,-1.15016279
+phoenix-park,9400ZZNOPHP,MET,Phoenix Park Tram Stop,,52.98898082,-1.20705086
+phoenix-park,9400ZZNOPHP1,PLT,Phoenix Park Tram Stop,NET31,52.98888175,-1.20702288
+phoenix-park,9400ZZNOPHP2,PLT,Phoenix Park Tram Stop,Platform 2,52.98897183,-1.20705102
+queen-s-medical-centre,9400ZZNOQMC,MET,Queens Medical Centre Tram Stop,,52.94253622,-1.18371834
+queen-s-medical-centre,9400ZZNOQMC1,PLT,Queens Medical Centre Tram Stop,NET NE-bound,52.94255440,-1.18374776
+queen-s-medical-centre,9400ZZNOQMC2,PLT,Queens Medical Centre Tram Stop,NET SW-bound,52.94250895,-1.18367421
+queens-walk,9400ZZNOQWK,MET,Queens Walk Tram Stop,,52.94276120,-1.15039523
+queens-walk,9400ZZNOQWK1,PLT,Queens Walk Tram Stop,NET NE-bound,52.94277051,-1.15043969
+queens-walk,9400ZZNOQWK2,PLT,Queens Walk Tram Stop,NET SW-bound,52.94274291,-1.15035094
+radford-road,9400ZZNORDF,MET,Radford Road Tram Stop,,52.96956107,-1.17366473
+radford-road,9400ZZNORDF1,PLT,Radford Road Tram Stop,NET18,52.96981471,-1.17394281
+radford-road,9400ZZNORDF2,PLT,Radford Road Tram Stop,Platform 2,52.96955208,-1.17366490
+rivergreen,9400ZZNORIV,MET,Rivergreen Tram Stop,,52.90687588,-1.17476847
+rivergreen,9400ZZNORIV1,PLT,Rivergreen Tram Stop,NET N-bound,52.90689417,-1.17481273
+rivergreen,9400ZZNORIV2,PLT,Rivergreen Tram Stop,NET S-bound,52.90686648,-1.17470918
+royal-centre,9400ZZNORYC,MET,Royal Centre Tram Stop,,52.95522396,-1.15211594
+royal-centre,9400ZZNORYC1,PLT,Royal Centre Tram Stop,NET06,52.95512445,-1.15202857
+royal-centre,9400ZZNORYC2,PLT,Royal Centre Tram Stop,NET07,52.95515860,-1.15177485
+ruddington-lane,9400ZZNORUD,MET,Ruddington Lane Tram Stop,,52.91468033,-1.15832099
+ruddington-lane,9400ZZNORUD1,PLT,Ruddington Lane Tram Stop,NET N-bound,52.91468065,-1.15836560
+ruddington-lane,9400ZZNORUD2,PLT,Ruddington Lane Tram Stop,NET S-bound,52.91468002,-1.15827638
+shipstone-street,9400ZZNOSHN,MET,Shipstone Street Tram Stop,,52.97154634,-1.17346307
+shipstone-street,9400ZZNOSHN1,PLT,Shipstone Street Tram Stop,NET16,52.97153746,-1.17347814
+shipstone-street,9400ZZNOSHN2,PLT,Shipstone Street Tram Stop,Platform 2,52.97152847,-1.17347831
+southchurch-drive-north,9400ZZNOSCD,MET,Southchurch Drive North Tram Stop,,52.91072904,-1.17041266
+southchurch-drive-north,9400ZZNOSCD1,PLT,Southchurch Drive North Tram Stop,NET NE-bound,52.91075622,-1.17044188
+southchurch-drive-north,9400ZZNOSCD2,PLT,Southchurch Drive North Tram Stop,NET SW-bound,52.91070187,-1.17038344
+summerwood-lane,9400ZZNOSUM,MET,Summerwood Lane Tram Stop,,52.89696110,-1.18791943
+summerwood-lane,9400ZZNOSUM1,PLT,Summerwood Lane Tram Stop,NET E-bound,52.89697897,-1.18790423
+summerwood-lane,9400ZZNOSUM2,PLT,Summerwood Lane Tram Stop,NET W-bound,52.89693413,-1.18791993
+the-forest,9400ZZNOTFR,MET,The Forest Tram Stop,,52.96511143,-1.16724315
+the-forest,9400ZZNOTFR1,PLT,The Forest Tram Stop,NET12,52.96535443,-1.16728314
+the-forest,9400ZZNOTFR2,PLT,The Forest Tram Stop,NET13,52.96538944,-1.16714847
+toton-lane,9400ZZNOTOT,MET,Toton Lane Tram Stop,,52.91843689,-1.26234261
+toton-lane,9400ZZNOTOT1,PLT,Toton Lane Tram Stop,NET E-bound,52.91846395,-1.26235703
+toton-lane,9400ZZNOTOT2,PLT,Toton Lane Tram Stop,NET E-bound,52.91840094,-1.26234322
+university-boulevard,9400ZZNOBLV,MET,University Boulevard Tram Stop,,52.93219769,-1.20216749
+university-boulevard,9400ZZNOBLV1,PLT,University Boulevard Tram Stop,NET E-bound,52.93223364,-1.20216683
+university-boulevard,9400ZZNOBLV2,PLT,University Boulevard Tram Stop,NET W-bound,52.93216184,-1.20218303
+university-of-nottingham,9400ZZNOUNI,MET,University of Nottingham Tram Stop,,52.93723700,-1.18832644
+university-of-nottingham,9400ZZNOUNI1,PLT,University of Nottingham Tram Stop,NET NE-bound,52.93726416,-1.18835569
+university-of-nottingham,9400ZZNOUNI2,PLT,University of Nottingham Tram Stop,NET SW-bound,52.93721882,-1.18829702
+wilford-lane,9400ZZNOWFL,MET,Wilford Lane Tram Stop,,52.92591100,-1.15616945
+wilford-lane,9400ZZNOWFL1,PLT,Wilford Lane Tram Stop,NET N-bound,52.92591132,-1.15621407
+wilford-lane,9400ZZNOWFL2,PLT,Wilford Lane Tram Stop,NET S-bound,52.92590159,-1.15611013
+wilford-village,9400ZZNOWFV,MET,Wilford Village Tram Stop,,52.93572411,-1.15568106
+wilford-village,9400ZZNOWFV1,PLT,Wilford Village Tram Stop,NET NE-bound,52.93573331,-1.15571064
+wilford-village,9400ZZNOWFV2,PLT,Wilford Village Tram Stop,NET SW-bound,52.93570592,-1.15565166
+wilkinson-street,9400ZZNOWKS,MET,Wilkinson Street Tram Stop,,52.97197372,-1.17805629
+wilkinson-street,9400ZZNOWKS1,PLT,Wilkinson Street Tram Stop,NET19,52.97180263,-1.17801487
+wilkinson-street,9400ZZNOWKS2,PLT,Wilkinson Street Tram Stop,NET20,52.97190977,-1.17790860

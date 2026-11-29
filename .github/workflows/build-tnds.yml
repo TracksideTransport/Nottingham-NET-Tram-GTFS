@@ -1,0 +1,66 @@
+# Manual-only build from Traveline National Dataset.
+# This workflow does not run on push. Add TNDS_FTP_USER and TNDS_FTP_PASSWORD as
+# repository secrets before using "Run workflow".
+name: Build feed from TNDS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch EM.zip from TNDS FTP and extract the NET file
+        env:
+          TNDS_FTP_USER: ${{ secrets.TNDS_FTP_USER }}
+          TNDS_FTP_PASSWORD: ${{ secrets.TNDS_FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TNDS_FTP_USER}" ] || [ -z "${TNDS_FTP_PASSWORD}" ]; then
+            echo "TNDS_FTP_USER and TNDS_FTP_PASSWORD secrets are required."
+            exit 1
+          fi
+          mkdir -p data/tnds
+          # Credentials are taken from the environment only and must not be logged.
+          python - <<'PY'
+          import os, ftplib
+          from pathlib import Path
+          host = "ftp.tnds.basemap.co.uk"
+          user, password = os.environ["TNDS_FTP_USER"], os.environ["TNDS_FTP_PASSWORD"]
+          dest = Path("data/tnds/EM.zip")
+          with ftplib.FTP(host, timeout=120) as ftp:
+              ftp.login(user, password)
+              with dest.open("wb") as handle:
+                  ftp.retrbinary("RETR EM.zip", handle.write)
+          print("downloaded EM.zip")
+          PY
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          with zipfile.ZipFile("data/tnds/EM.zip") as zf:
+              name = next(n for n in zf.namelist() if n.endswith("notts_NEXT_TRAM_NETTRAM.xml") or n.endswith("NETTRAM.xml"))
+              zf.extract(name, "data/tnds")
+              print("extracted", name)
+          PY
+
+      - name: Build the feed
+        run: |
+          XML=$(find data/tnds -name '*NETTRAM.xml' | head -n 1)
+          python -m net_gtfs build --tnds "$XML"
+
+      - name: Upload the zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: net-gtfs
+          path: build/net-gtfs.zip

@@ -1,0 +1,11 @@
+build/
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+# Do not commit the Traveline National Dataset file; see README for how to fetch it.
+data/tnds/
+*.xml
+!tests/fixtures/**/*.xml
