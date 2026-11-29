@@ -27,3 +27,34 @@ jobs:
 
       - name: Full feed from the synthetic TNDS fixture and repo validator
         run: python -m net_gtfs build --tnds tests/fixtures/tnds/mini_net.xml
+
+  # Official MobilityData checker on the published zip (no TNDS FTP).
+  # There is no committed build/; CI uses the latest GitHub release asset.
+  gtfs-validator:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download the latest published GTFS zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p feed
+          gh release download --repo "${{ github.repository }}" \
+            --pattern "nottingham-net-tram-gtfs.zip" --output feed/nottingham-net-tram-gtfs.zip
+          unzip -t feed/nottingham-net-tram-gtfs.zip
+          python3 - <<'PY'
+          from pathlib import Path
+          size = Path("feed/nottingham-net-tram-gtfs.zip").stat().st_size
+          print(f"gtfs zip bytes={size}")
+          if size < 1000:
+              raise SystemExit("gtfs zip is too small")
+          PY
+
+      - name: Validate the feed
+        uses: ./.github/actions/validate-gtfs
+        with:
+          feed-zip: feed/nottingham-net-tram-gtfs.zip
+          artifact-name: gtfs-validator-report

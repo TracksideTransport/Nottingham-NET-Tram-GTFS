@@ -1,0 +1,13 @@
+.git
+.github
+.venv
+venv
+build
+tests
+**/__pycache__
+**/*.pyc
+.pytest_cache
+*.egg-info
+data/community
+data/tnds
+data/sources/ncc-tram-route.geojson

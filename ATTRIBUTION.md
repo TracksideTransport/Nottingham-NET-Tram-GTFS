@@ -18,6 +18,11 @@ Please include the following when you use this feed or the source files in `data
 
 Fares are community-maintained local knowledge and are not an official NET product.
 
+**Service alerts**
+
+Alert wording served by `/alerts.pb` is © Tramlink Nottingham Ltd. Attribute it
+to NET. It is not published under an open licence. See `LICENSING.md`.
+
 This project is unofficial and is not endorsed by NET or Tramlink Nottingham.
 
 The full source table and licence notes are in `LICENSING.md`. The Open Government

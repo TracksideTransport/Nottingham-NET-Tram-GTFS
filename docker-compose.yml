@@ -1,0 +1,9 @@
+# Local-only example. Bind to loopback so the server is not published on the
+# network. This file does not deploy the image anywhere.
+services:
+  net-gtfs:
+    build: .
+    image: ghcr.io/tracksidetransport/nottingham-net-tram-gtfs:local
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped

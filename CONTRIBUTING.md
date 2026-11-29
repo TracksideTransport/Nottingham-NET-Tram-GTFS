@@ -11,6 +11,8 @@ project is not endorsed by NET or Tramlink Nottingham.
   the winter weekday timetable, propose a `calendar_dates.txt` override and a short note
   in the README limitations list. Do not scrape thetram.net to do this.
 - **Code and tests.** Open a pull request with tests. Run `python -m pytest -q` locally.
+- **Service alerts.** Matcher and HTTP-server changes should come with synthetic
+  fixtures only. Do not add captured NET post text or Firestore dumps.
 - **Validation.** After a TNDS-backed build, a run of MobilityData `gtfs-validator` on
   `build/net-gtfs.zip` is welcome.
 
@@ -20,7 +22,7 @@ Please do not commit:
 
 - the TNDS XML file, or any other Traveline extract
 - NET departure-board images, OCR output, leaflet PDFs, KML or copied thetram.net HTML
-- Firestore dumps, API keys, passwords, or personal email addresses
+- Firestore dumps, captured NETGO service-status posts, API keys, passwords, or personal email addresses
 - OpenStreetMap extracts, if the aim is to keep this snapshot free of ODbL share-alike
   obligations on the geometry
 
