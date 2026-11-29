@@ -73,11 +73,96 @@ python -m net_gtfs build --allow-partial
 - **Fare timeframes** describe weekday off-peak (from 09:30) and all-day weekends. They
   do not yet special-case bank holidays.
 
+
+## Live service alerts and the container image
+
+A small HTTP server polls the NETGO Firestore `service-status` collection (a keyless
+read of that collection only) and serves GTFS-Realtime Service Alerts together with
+the published static GTFS zip:
+
+| Path | Contents |
+|---|---|
+| `GET /gtfs.zip` | The static Schedule + Fares v2 zip baked into the image |
+| `GET /alerts.pb` | GTFS-Realtime `FULL_DATASET` feed of active service alerts |
+| `GET /alerts.json` | The same alerts as JSON, with no staff identity |
+| `GET /health` | Status only (counts, freshness, whether the zip is present). No alert wording |
+
+```bash
+python -m net_gtfs.service_alerts --serve --bind 127.0.0.1:8080 --gtfs-zip path/to/nottingham-net-tram-gtfs.zip
+```
+
+Polling defaults to 90 seconds (the polite range is 60–120). The client sends a
+descriptive User-Agent, times out, backs off on transient errors, and refuses
+redirects. The last successful `alerts.pb` is kept and marked stale if a later
+poll fails. There is no scrape of thetram.net and no lift-status collector.
+
+Staff emails in the Firestore `createdBy` field are dropped at parse time and are
+never stored, logged or published. Route and stop identifiers match this
+repository’s public feed (`agency_id` `NET`, routes `1` and `2`, NaPTAN parent
+stations `9400ZZNO…`). Direction 0 leaves Hucknall or Phoenix Park.
+
+### Terms of use (please read)
+
+The alert **text** (titles, subtitles and messages) is wording that NET staff
+publish for passengers. It is © Tramlink Nottingham Ltd. The NET Website and
+App Terms of Use (https://www.thetram.net/terms-conditions) allow personal,
+non-commercial use of the website and app, forbid scraping or redistributing
+their content, and require written permission for any other use of that
+content. The Firestore collection is an unofficial app backend, not an
+open-data feed. NET may change or lock it.
+
+The maintainer has chosen to run a public feed that may include that verbatim
+wording, and accepts that risk. This repository ships the **code** for that
+publisher; it does not itself deploy a server. Using the publisher, or
+redistributing `alerts.pb`, is your decision and is at your own risk. Attribute
+alert text to NET. Permission requests go to Nottingham Trams Ltd
+(info@thetram.net).
+
+### Container image
+
+The image is `ghcr.io/tracksidetransport/nottingham-net-tram-gtfs`. It is built
+and pushed by `.github/workflows/publish-image.yml` when a GitHub release is
+published, tagged with the release semver and `latest`. Pull requests build the
+image but do not push it. Nothing in this repository deploys the image to a
+host.
+
+The static zip inside the image is the GitHub release asset
+`nottingham-net-tram-gtfs.zip` (the same file as the
+[latest release download](https://github.com/TracksideTransport/Nottingham-NET-Tram-GTFS/releases/latest/download/nottingham-net-tram-gtfs.zip)).
+It is **not** rebuilt from TNDS in the image workflow, so a pull-request or
+release image build does not need the Traveline FTP. On a release, the
+workflow uses the zip attached to that tag; on a pull request it uses the
+latest published release. Attach `nottingham-net-tram-gtfs.zip` to the GitHub
+release before, or as part of, publishing the release.
+
+To build the image locally, first fetch the published zip, then build:
+
+```bash
+mkdir -p docker
+gh release download --repo TracksideTransport/Nottingham-NET-Tram-GTFS \
+  --pattern nottingham-net-tram-gtfs.zip --output docker/gtfs.zip
+docker compose build
+docker compose up --no-build
+```
+
+`docker-compose.yml` publishes the server on `127.0.0.1:8080` only. Do not
+commit `docker/gtfs.zip`.
+
+One-shot file output, without the HTTP server:
+
+```bash
+python -m net_gtfs.service_alerts --interval-seconds 0
+```
+
+That writes `build/status/alerts.pb` and `build/status/service-alerts.json`.
+
 ## Licence
 
 - Code: MIT (see `LICENSE`).
 - Data: Open Government Licence v3.0, with the attributions in `ATTRIBUTION.md`.
   Fares are community facts, not an official NET product.
+- Alert text served by `/alerts.pb` is © Tramlink Nottingham Ltd. See
+  `LICENSING.md`.
 
 ## Tests
 

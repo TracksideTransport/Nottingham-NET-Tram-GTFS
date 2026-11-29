@@ -9,3 +9,7 @@ venv/
 data/tnds/
 *.xml
 !tests/fixtures/**/*.xml
+# Release zip copied into the container at build time; do not commit it.
+docker/gtfs.zip
+# One-shot alert outputs.
+build/status/
