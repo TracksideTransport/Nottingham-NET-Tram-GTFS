@@ -1,0 +1,9 @@
+ATCOCode,StopType,Status,CommonName,Indicator,Street,Landmark,Latitude,Longitude,Easting,Northing,NaptanCode,PlateCode,ModificationDateTime
+3390NTNG0,RSE,active,Nottingham Rail Station,Main Entrance,Carrington Street,Rail Station,52.9473235,-1.1469150,457419,339220,,NTNG0,2009-02-25T16:35:00.000
+3390NTNG1,RSE,active,Nottingham Rail Station,North Entrance,Station Street,,52.9475105,-1.1454081,457520,339242,,NTNG1,2012-02-01T11:10:00.000
+3390UN39,BCT,inactive,Play Centre,Stop UN39,Science Road,Nottingham University,52.9410624,-1.1860412,454798,338493,ntmagjdt,UN39,2016-02-11T11:52:07.385
+3390ZZNONOT0,TMU,active,Nottingham Station Tram Stop,,N/A,Nottingham Train Station,52.9468743,-1.1457034,457501,339171,,ZZNONOT0,2015-03-26T15:01:00.000
+3390ZZNONOT1,TMU,active,Nottingham Station Tram Stop,,N/A,Nottingham Train Station,52.9468737,-1.1456142,457507,339171,,ZZNONOT1,2015-12-01T09:11:04.933
+3390ZZNOQMC0,TMU,active,Queens Medical Centre Tram Stop,,South Road,QMC,52.9425749,-1.1837509,454950,338663,,ZZNOQMC0,2015-03-26T15:04:00.000
+3390ZZNOQMC1,TMU,active,Queens Medical Centre Tram Stop,,South Road,QMC,52.9425295,-1.1836773,454955,338658,,ZZNOQMC1,2015-03-26T15:05:00.000
+9100NTNG,RLY,active,Nottingham Rail Station,,-,,52.94707438908,-1.14638172642,457455,339195,,,2011-12-08T14:44:00

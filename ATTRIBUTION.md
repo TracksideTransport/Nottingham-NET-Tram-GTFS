@@ -14,6 +14,16 @@ Please include the following when you use this feed or the source files in `data
 
 > © Department for Transport / NaPTAN, Open Government Licence v3.0.
 
+**Nottingham City Council Public Rights of Way** (some Nottingham Station entrance points)
+
+> Nottingham City Council. Contains OS data © Crown copyright and database right 2026.
+
+**Station access**
+
+Entrances, lifts, stairs and pathway connections at Queen's Medical Centre and
+Nottingham Station are community-maintained local knowledge and are not an
+official NET product.
+
 **Fares**
 
 Fares are community-maintained local knowledge and are not an official NET product.

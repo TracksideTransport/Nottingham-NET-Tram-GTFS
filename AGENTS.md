@@ -23,8 +23,20 @@ The static build writes `build/net-gtfs.zip`. Do not commit `build/` or the TNDS
 - Geometry: `data/sources/ncc-tram-route.geojson` (Nottingham City Council, OGL v3.0,
   contains OS data). `net_gtfs/shapes.py` nodes the per-rail CAD, bridges a 4.8 m gap
   north of Butler's Hill, and routes by stop order. Do not add OpenStreetMap geometry.
-- Stops: `data/sources/naptan-net-stops.csv` (NaPTAN, OGL v3.0). There are no station
-  entrances or pathways in this snapshot.
+- Stops: `data/sources/naptan-net-stops.csv` (NaPTAN, OGL v3.0). Platform
+  `stop_id` values (`9400ZZNO…`) must not be changed.
+- Station access: `data/config/entrances.csv`, `nodes.csv`, `pathways.csv` and
+  `levels.txt` describe entrances, lifts and stairs at Queen's Medical Centre
+  and Nottingham Station only. Coordinates must come from an OGL source
+  (NaPTAN, NCC Public Rights of Way) or a documented community survey. Never
+  trace or copy OpenStreetMap geometry or NET copyrighted maps. Rows without a
+  licence-clean coordinate stay in the CSV and are omitted from the feed.
+- **Naming rule for entrances:** `location_type=2` `stop_name` values must be
+  named exactly as they read on the station signs (for example
+  `Science Road, University of Nottingham` at QMC). If the sign wording is not
+  confirmed, keep the best guess in the CSV, set `sign_status=unconfirmed`, and
+  say so in the pull request. Lift node names may use the community-maintained
+  customer-lift labels. Do not scrape thetram.net for sign text.
 - Fares: `data/community/fares.csv`. Facts only. Do not scrape thetram.net for fares,
   and do not store staff emails.
 - Service alerts: a keyless GET of Firestore project `net-go-live`, collection
