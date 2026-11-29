@@ -29,7 +29,7 @@ def write_metadata(root: Path) -> None:
             "Soham Patwardhan and community contributors (unofficial feed). "
             "Not endorsed by NET or Tramlink Nottingham.",
          "is_producer": 1, "is_operator": 0, "is_authority": 0,
-         "attribution_url": "https://github.com/sohampatwardhan"},
+         "attribution_url": "https://github.com/TracksideTransport/Nottingham-NET-Tram-GTFS"},
         {"attribution_id": "operator", "organization_name": "Nottingham Express Transit (NET) / Tramlink Nottingham",
          "is_producer": 0, "is_operator": 1, "is_authority": 1,
          "attribution_url": "https://www.thetram.net"},
