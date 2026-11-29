@@ -363,6 +363,37 @@ def test_resumed_service_with_delays_replaces_an_older_closure() -> None:
     assert active[0].header == "Extended Wait Times"
 
 
+def test_extended_wait_times_running_to_all_stops_is_agency_wide_delays() -> None:
+    """Priority 2 'extended wait times' with trams still running to every stop."""
+    created = datetime(2026, 11, 28, 8, 59, 41, tzinfo=timezone.utc)
+    post = _post(
+        created,
+        priority=2,
+        subtitle="Extended Wait Times",
+        message=(
+            "There are currently extended wait times affecting our services.\n\n"
+            "Trams are running to all stops, and our team is working hard to get "
+            "services back on schedule."
+        ),
+    )
+    assert classify(post) == "disruption"
+    active = select_active([post], now=created + timedelta(hours=1), network=NETWORK)
+    assert len(active) == 1
+    alert = active[0]
+    assert alert.effect == "SIGNIFICANT_DELAYS"
+    assert alert.cause == "UNKNOWN_CAUSE"
+    assert alert.header == "Extended Wait Times"
+    assert alert.post.message == post.message
+    assert list(alert.entities) == informed_entities(NETWORK, post.text, kind="disruption")
+    assert len(alert.entities) == 1
+    assert alert.entities[0].agency_id == "NET"
+    assert alert.entities[0].route_id is None
+    assert alert.entities[0].stop_id is None
+    assert alert.entities[0].direction_id is None
+    # The 12-hour disruption cap has closed by the following morning.
+    assert select_active([post], now=created + timedelta(hours=13), network=NETWORK) == []
+
+
 def test_effect_and_cause_keywords() -> None:
     assert effect_for("No tram service today due to strike action.", kind="disruption") == "NO_SERVICE"
     assert cause_for("No tram service today due to strike action.", kind="disruption") == "STRIKE"
