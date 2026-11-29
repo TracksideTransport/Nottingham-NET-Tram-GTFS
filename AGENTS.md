@@ -42,8 +42,7 @@ The static build writes `build/net-gtfs.zip`. Do not commit `build/` or the TNDS
   pushes semver plus `latest` tags when a GitHub release is published. The zip
   baked into the image is the release asset `nottingham-net-tram-gtfs.zip`, not a
   TNDS rebuild. Do not cut a release or push the image unless asked.
-- Route 1 is Toton Lane–Hucknall. Route 2 is Phoenix Park–Clifton South. Direction 0
-  leaves the northern terminus (Hucknall or Phoenix Park). TXC “outbound” is direction 1.
+- There are two lines. Route 1 is the Green line, Hucknall–Toton Lane, `route_color` `52B158` with black text. Route 2 is the Purple line, Phoenix Park–Clifton South, `route_color` `604E9B` with white text. Those hex values come from NET’s official route-map SVG on thetram.net. Direction 0 leaves the northern terminus (Hucknall or Phoenix Park). TXC “outbound” is direction 1.
 
 ## Validation
 

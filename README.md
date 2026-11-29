@@ -9,6 +9,25 @@ community-maintained local knowledge. All three official sources are published u
 Open Government Licence v3.0. See `LICENSING.md` and `ATTRIBUTION.md` for the wording you
 must keep.
 
+
+## The two lines
+
+NET has **two tram lines**, which share the city-centre tracks and then split to
+four termini. The colours below are the stroke values on NET’s official route
+map SVG, published on [the Network Information page](https://www.thetram.net/network-information)
+(`https://www.thetram.net/hubfs/net-route-map-v2.svg`). Hex codes are facts, not
+a licence to use NET’s artwork. Wikipedia’s adjacent-stations module uses
+different values (`#01796F` / `#543C93`); this feed follows the operator’s map.
+
+| Line | Colour | `route_color` | `route_text_color` | Termini |
+|---|---|---|---|---|
+| Line 1 | Green | `52B158` | `000000` (black, for contrast) | Hucknall – Toton Lane |
+| Line 2 | Purple | `604E9B` | `FFFFFF` (white) | Phoenix Park – Clifton South |
+
+`route_short_name` is `1` or `2`. `route_long_name` is of the form
+`Line 1 (Green): Toton Lane – Hucknall`. The published v1.0.0 zip still has
+earlier approximate colours; a later release will pick up these values.
+
 ## Download the feed
 
 The latest release is a GTFS Schedule and Fares v2 zip, valid from
