@@ -35,6 +35,10 @@ The static build writes `build/net-gtfs.zip`. Do not commit `build/` or the TNDS
   never store, log or publish it. Poll at 60–120 seconds (default 90). Serve
   `/alerts.pb`, `/alerts.json`, `/health` and `/gtfs.zip`. Bind to loopback unless
   the operator has chosen to publish the server. Do not deploy from this checkout.
+  Disruption alerts stay active until a later service-state post supersedes them,
+  with a 48-hour safety cap from creation (`--disruption-cap-hours`). Timetable
+  alerts use their announced date range. Cancellation alerts end at the last
+  departure plus 30 minutes unless superseded sooner.
 - Do not commit Firestore dumps, captured NET post text, or thetram.net HTML.
   Tests use synthetic fixtures only.
 - The container image is `ghcr.io/tracksidetransport/nottingham-net-tram-gtfs`.

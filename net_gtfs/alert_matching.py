@@ -26,7 +26,10 @@ LONDON = ZoneInfo("Europe/London")
 # A London service day runs 04:00–04:00 local, so late-night posts stay with
 # the previous calendar date and the October clock change is not a fixed offset.
 SERVICE_DAY_START_HOUR = 4
-DISRUPTION_CAP = timedelta(hours=12)
+# Disruption alerts stay up until a newer service-state post supersedes them.
+# This safety cap, measured from creation, is the backstop if no later post arrives.
+DEFAULT_DISRUPTION_CAP_HOURS = 48
+DISRUPTION_CAP = timedelta(hours=DEFAULT_DISRUPTION_CAP_HOURS)
 # Cover the "about 7 minutes either side" note NET appends to cancelled trips.
 CANCELLATION_MARGIN = timedelta(minutes=30)
 
@@ -643,10 +646,15 @@ def clock_on_service_day(created: datetime, hour: int, minute: int) -> datetime:
     return datetime(day.year, day.month, day.day, hour, minute, tzinfo=LONDON)
 
 
-def disruption_end(created: datetime) -> datetime:
-    """Earlier of 12 hours after the post and the end of its London service day."""
-    _start, service_end = service_day_bounds(created)
-    return min(created + DISRUPTION_CAP, service_end)
+def disruption_end(created: datetime, *, cap: timedelta | None = None) -> datetime:
+    """``created`` plus the safety cap.
+
+    A newer service-state post (another disruption, or a quiet
+    "All Lines Running" update) may end the alert sooner. There is no
+    same-day cutoff: this follows how thetram.net keeps the latest
+    service-status post visible until it is replaced.
+    """
+    return created + (cap if cap is not None else DISRUPTION_CAP)
 
 
 def cancellation_end(created: datetime, departures: list[Departure]) -> datetime:

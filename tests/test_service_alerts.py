@@ -9,6 +9,7 @@ import threading
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from email.message import EmailMessage
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -17,6 +18,8 @@ import pytest
 
 from net_gtfs.alert_matching import (
     CANCELLATION_MARGIN,
+    DEFAULT_DISRUPTION_CAP_HOURS,
+    DISRUPTION_CAP,
     LONDON,
     cause_for,
     clock_on_service_day,
@@ -50,6 +53,7 @@ from net_gtfs.service_alerts import (
     parse_documents,
     refresh_cache,
     select_active,
+    validate_disruption_cap_hours,
     validate_interval,
 )
 
@@ -297,16 +301,30 @@ def test_disruption_closes_on_a_normal_post_or_at_the_cap() -> None:
     assert all(entity.stop_id is None or entity.stop_id.startswith("9400ZZNO") for entity in during[0].entities)
     assert select_active([closure, resumed], now=created + timedelta(hours=5), network=NETWORK) == []
 
-    assert disruption_end(created) == created + timedelta(hours=12)
-    assert select_active([closure], now=created + timedelta(hours=11), network=NETWORK)
-    assert select_active([closure], now=created + timedelta(hours=12), network=NETWORK) == []
+    assert DEFAULT_DISRUPTION_CAP_HOURS == 48
+    assert disruption_end(created) == created + DISRUPTION_CAP
+    assert select_active([closure], now=created + timedelta(hours=47), network=NETWORK)
+    assert select_active([closure], now=created + timedelta(hours=48), network=NETWORK) == []
 
+    # A late-evening post is not cut off at the end of the London service day.
     late = datetime(2026, 6, 15, 20, 0, tzinfo=timezone.utc)
     late_closure = _post(late, priority=1, doc_id="late", message=closure.message, subtitle=closure.subtitle)
     service_end = datetime(2026, 6, 16, 4, 0, tzinfo=LONDON)
-    assert disruption_end(late) == service_end
-    assert select_active([late_closure], now=datetime(2026, 6, 16, 2, 30, tzinfo=timezone.utc), network=NETWORK)
-    assert select_active([late_closure], now=service_end, network=NETWORK) == []
+    assert disruption_end(late) == late + DISRUPTION_CAP
+    assert select_active([late_closure], now=service_end, network=NETWORK)
+    assert select_active([late_closure], now=late + timedelta(hours=48), network=NETWORK) == []
+
+    short = timedelta(hours=2)
+    assert disruption_end(created, cap=short) == created + short
+    assert select_active(
+        [closure], now=created + timedelta(hours=1), network=NETWORK, disruption_cap=short
+    )
+    assert (
+        select_active(
+            [closure], now=created + timedelta(hours=2), network=NETWORK, disruption_cap=short
+        )
+        == []
+    )
 
 
 def test_cancellation_alert_ends_at_the_last_departure_or_when_superseded() -> None:
@@ -390,8 +408,25 @@ def test_extended_wait_times_running_to_all_stops_is_agency_wide_delays() -> Non
     assert alert.entities[0].route_id is None
     assert alert.entities[0].stop_id is None
     assert alert.entities[0].direction_id is None
-    # The 12-hour disruption cap has closed by the following morning.
-    assert select_active([post], now=created + timedelta(hours=13), network=NETWORK) == []
+    # Still the current service-state the next morning (29 Nov 00:49 America/New_York).
+    still_current = datetime(2026, 11, 29, 0, 49, tzinfo=ZoneInfo("America/New_York"))
+    assert select_active([post], now=still_current, network=NETWORK)
+    assert alert.active_end == created + DISRUPTION_CAP
+    assert select_active(
+        [post], now=created + DISRUPTION_CAP - timedelta(seconds=1), network=NETWORK
+    )
+    assert select_active([post], now=created + DISRUPTION_CAP, network=NETWORK) == []
+
+    later_clear = _post(
+        created + timedelta(hours=20),
+        priority=3,
+        doc_id="clear",
+        subtitle="All Lines Running",
+        message="Trams are running to all stops.",
+    )
+    assert (
+        select_active([post, later_clear], now=still_current, network=NETWORK) == []
+    )
 
 
 def test_effect_and_cause_keywords() -> None:
@@ -511,6 +546,12 @@ def test_collect_once_builds_a_feed_from_synthetic_documents() -> None:
         validate_interval(30)
     with pytest.raises(SystemExit):
         main(["--interval-seconds", "15"])
+    assert validate_disruption_cap_hours(48) == DISRUPTION_CAP
+    assert validate_disruption_cap_hours(2) == timedelta(hours=2)
+    with pytest.raises(ValueError):
+        validate_disruption_cap_hours(0)
+    with pytest.raises(SystemExit):
+        main(["--disruption-cap-hours", "0"])
 
 
 def test_feed_entity_id_header_and_url_come_from_the_post() -> None:

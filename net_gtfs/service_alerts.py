@@ -25,7 +25,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Callable
@@ -33,6 +33,8 @@ from urllib.parse import urlparse
 
 from net_gtfs.alert_matching import (
     STATUS_URL,
+    DEFAULT_DISRUPTION_CAP_HOURS,
+    DISRUPTION_CAP,
     InformedEntity,
     Network,
     cancellation_end,
@@ -190,6 +192,13 @@ def validate_interval(seconds: int) -> int:
     )
 
 
+def validate_disruption_cap_hours(hours: float) -> timedelta:
+    """A positive duration used as the disruption safety cap."""
+    if hours != hours or hours == float("inf") or hours == float("-inf") or hours <= 0:
+        raise ValueError(f"disruption-cap-hours must be a positive number; got {hours}")
+    return timedelta(hours=hours)
+
+
 def parse_created(value: str) -> datetime:
     """Firestore ``created`` timestamps are UTC. Do not reinterpret them as London."""
     text = value.strip()
@@ -264,16 +273,27 @@ def _delay_text(text: str) -> bool:
     return _DELAY_TEXT.search(text) is not None
 
 
-def active_window(post: StatusPost, kind: str) -> tuple[datetime, datetime]:
-    """Start at ``created``. End is the cap for disruptions, or last departure for cancellations."""
+def active_window(
+    post: StatusPost,
+    kind: str,
+    *,
+    disruption_cap: timedelta | None = None,
+) -> tuple[datetime, datetime]:
+    """Start at ``created``. End is the safety cap for disruptions, or last departure for cancellations.
+
+    Timetable notices use their announced date range, falling back to the
+    disruption cap only if no end date can be parsed.
+    """
     if kind == "timetable":
-        return post.created, timetable_end(post.text) or disruption_end(post.created)
+        return post.created, timetable_end(post.text) or disruption_end(
+            post.created, cap=disruption_cap
+        )
     if kind == "cancellation":
         departures = parse_departures(post.text)
         if not departures:
             return post.created, post.created
         return post.created, cancellation_end(post.created, departures)
-    return post.created, disruption_end(post.created)
+    return post.created, disruption_end(post.created, cap=disruption_cap)
 
 
 def select_active(
@@ -281,9 +301,18 @@ def select_active(
     *,
     now: datetime,
     network: Network | None = None,
+    disruption_cap: timedelta | None = None,
 ) -> list[ActiveAlert]:
-    """Alerts that are still the current state at ``now``."""
+    """Alerts that are still the current state at ``now``.
+
+    A disruption stays active until a newer service-state post supersedes it
+    (another disruption, or a quiet "All Lines Running" update), or until the
+    safety cap measured from ``created``. Timetable notices are selected
+    separately and do not close a disruption. Cancellations end at the last
+    listed departure plus the margin, or sooner if superseded.
+    """
     now = _as_utc(now)
+    cap = disruption_cap if disruption_cap is not None else DISRUPTION_CAP
     ordered = sorted(
         (post for post in posts if post.created <= now),
         key=lambda post: post.created,
@@ -293,7 +322,7 @@ def select_active(
     ordered = [post for post in ordered if classify(post) != "timetable"]
     active: list[ActiveAlert] = []
     for post in notices[:1]:
-        start, end = active_window(post, "timetable")
+        start, end = active_window(post, "timetable", disruption_cap=cap)
         if start <= now < end:
             active.append(_to_alert(post, "timetable", start, end, network))
     opened = False
@@ -301,7 +330,7 @@ def select_active(
         kind = classify(post)
         if kind == "clear":
             break
-        start, end = active_window(post, kind)
+        start, end = active_window(post, kind, disruption_cap=cap)
         is_open = start <= now < end
         if kind == "cancellation":
             if opened:
@@ -391,6 +420,7 @@ def collect_once(
     opener: urllib.request.OpenerDirector | None = None,
     sleep: Callable[[float], None] = time.sleep,
     firestore_fetch: Callable[[], list[dict]] | None = None,
+    disruption_cap: timedelta | None = None,
 ) -> Collection:
     """Read current posts and build the protobuf feed. There is no HTML fallback."""
     moment = _as_utc(now or datetime.now(timezone.utc))
@@ -408,7 +438,7 @@ def collect_once(
         raise CollectionError("Firestore service-status unavailable") from exc
     except Exception as exc:
         raise CollectionError("Firestore service-status unavailable") from exc
-    active = select_active(posts, now=moment, network=network)
+    active = select_active(posts, now=moment, network=network, disruption_cap=disruption_cap)
     feed = build_service_feed(active, generated_at=generated_at)
     logger.info("service-status source=firestore posts=%s active=%s", len(posts), len(active))
     return Collection(posts=tuple(posts), source="firestore", active=tuple(active), feed=feed)
@@ -535,6 +565,7 @@ def refresh_cache(
     opener: urllib.request.OpenerDirector | None = None,
     sleep: Callable[[float], None] = time.sleep,
     firestore_fetch: Callable[[], list[dict]] | None = None,
+    disruption_cap: timedelta | None = None,
 ) -> bool:
     """Poll Firestore and update the cache. Keep the last good feed on failure."""
     moment = _as_utc(now or datetime.now(timezone.utc))
@@ -547,6 +578,7 @@ def refresh_cache(
             opener=opener,
             sleep=sleep,
             firestore_fetch=firestore_fetch,
+            disruption_cap=disruption_cap,
         )
         cache.store(collection, moment)
         logger.info("wrote %s service alerts (firestore)", len(collection.active))
@@ -626,6 +658,7 @@ def serve(
     firestore_fetch: Callable[[], list[dict]] | None = None,
     stop_event: threading.Event | None = None,
     ready: threading.Event | None = None,
+    disruption_cap: timedelta | None = None,
 ) -> None:
     """Poll Firestore and serve ``/alerts.pb``, ``/alerts.json``, ``/health`` and ``/gtfs.zip``."""
     interval = validate_interval(interval_seconds)
@@ -637,6 +670,7 @@ def serve(
         network=network,
         opener=opener,
         firestore_fetch=firestore_fetch,
+        disruption_cap=disruption_cap,
     )
     host, port = parse_bind(bind)
     handler = make_handler(cache, gtfs_zip)
@@ -654,6 +688,7 @@ def serve(
                 network=network,
                 opener=opener,
                 firestore_fetch=firestore_fetch,
+                disruption_cap=disruption_cap,
             )
 
     poller = threading.Thread(target=poll, name="alert-poll", daemon=True)
@@ -696,9 +731,20 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="static GTFS zip to serve at GET /gtfs.zip",
     )
+    parser.add_argument(
+        "--disruption-cap-hours",
+        type=float,
+        default=DEFAULT_DISRUPTION_CAP_HOURS,
+        help=(
+            "safety cap for disruption alerts, measured from creation "
+            f"(default {DEFAULT_DISRUPTION_CAP_HOURS}). A newer service-state "
+            "post ends the alert sooner."
+        ),
+    )
     args = parser.parse_args(argv)
     try:
         interval = validate_interval(args.interval_seconds)
+        disruption_cap = validate_disruption_cap_hours(args.disruption_cap_hours)
     except ValueError as exc:
         parser.error(str(exc))
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -709,12 +755,18 @@ def main(argv: list[str] | None = None) -> int:
             gtfs_zip=args.gtfs_zip,
             timeout=args.timeout,
             page_size=args.page_size,
+            disruption_cap=disruption_cap,
         )
         return 0
     while True:
         try:
             moment = datetime.now(timezone.utc)
-            collection = collect_once(now=moment, timeout=args.timeout, page_size=args.page_size)
+            collection = collect_once(
+                now=moment,
+                timeout=args.timeout,
+                page_size=args.page_size,
+                disruption_cap=disruption_cap,
+            )
             write_outputs(
                 collection,
                 service_json=args.service_json,
@@ -853,6 +905,7 @@ __all__ = [
     "select_active",
     "serve",
     "validate_interval",
+    "validate_disruption_cap_hours",
 ]
 
 

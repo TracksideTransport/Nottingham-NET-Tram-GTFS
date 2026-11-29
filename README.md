@@ -120,6 +120,15 @@ never stored, logged or published. Route and stop identifiers match this
 repository’s public feed (`agency_id` `NET`, routes `1` and `2`, NaPTAN parent
 stations `9400ZZNO…`). Direction 0 leaves Hucknall or Phoenix Park.
 
+A disruption (service-state) alert stays active until a newer service-state post
+supersedes it — for example a priority-3 “All Lines Running” update, or another
+disruption — with a 48-hour safety cap measured from creation. That follows how
+thetram.net keeps the latest service-status post visible until it is replaced,
+rather than dropping it overnight. The cap is configurable with
+`--disruption-cap-hours` (default 48). Timetable (`MODIFIED_SERVICE`) alerts
+keep their announced date range. Cancelled-departure alerts end at the last
+listed departure plus 30 minutes, or sooner if a later post supersedes them.
+
 ### Terms of use (please read)
 
 The alert **text** (titles, subtitles and messages) is wording that NET staff
@@ -172,6 +181,8 @@ One-shot file output, without the HTTP server:
 ```bash
 python -m net_gtfs.service_alerts --interval-seconds 0
 ```
+
+Pass `--disruption-cap-hours` to change the disruption safety cap (default 48).
 
 That writes `build/status/alerts.pb` and `build/status/service-alerts.json`.
 
