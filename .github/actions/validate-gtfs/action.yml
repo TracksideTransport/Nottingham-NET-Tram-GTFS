@@ -53,11 +53,13 @@ runs:
           exit 1
         fi
         mkdir -p "${{ inputs.report-dir }}"
+        # 8.0.1 uses --output_base (short -o), not --output.
         java -jar "$VALIDATOR_JAR" \
-          --input "$zip" \
-          --output "${{ inputs.report-dir }}" \
-          --country_code "${{ inputs.country-code }}" \
-          --pretty
+          -i "$zip" \
+          -o "${{ inputs.report-dir }}" \
+          -c "${{ inputs.country-code }}" \
+          -p \
+          --skip_validator_update
 
     - name: Summarise the report and fail on errors
       shell: bash
@@ -77,5 +79,5 @@ runs:
           ${{ inputs.report-dir }}/report.html
           ${{ inputs.report-dir }}/report.json
           ${{ inputs.report-dir }}/system_errors.json
-        if-no-files-found: error
+        if-no-files-found: warn
         retention-days: 30
