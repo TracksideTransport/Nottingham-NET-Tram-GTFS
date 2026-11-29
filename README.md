@@ -9,6 +9,17 @@ community-maintained local knowledge. All three official sources are published u
 Open Government Licence v3.0. See `LICENSING.md` and `ATTRIBUTION.md` for the wording you
 must keep.
 
+## Download the feed
+
+The latest release is a GTFS Schedule and Fares v2 zip, valid from
+18 August 2026 to 18 August 2027:
+
+https://github.com/TracksideTransport/Nottingham-NET-Tram-GTFS/releases/latest/download/nottingham-net-tram-gtfs.zip
+
+That link always points at the latest release asset. The project is unofficial and is
+not endorsed by NET or Tramlink Nottingham. Please keep the attributions in
+`ATTRIBUTION.md` if you redistribute the feed.
+
 ## Build the feed
 
 You need Python 3.11 or later, and a copy of the NET TransXChange file from TNDS.
